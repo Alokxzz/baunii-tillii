@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Settings - OSHIYAAAA</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="settings-page">
+
+<div class="settings-container">
+
+    <h1 class="logo">⚙ Settings</h1>
+
+    <div class="settings-card">
+
+        <div class="music-section">
+
+          <h3>🎧 Choose Music</h3>
+
+            <div class="music-grid">
+
+              <div class="music-card" onclick="setSong(0)">
+                  🎵 Beedi
+              </div>
+
+              <div class="music-card" onclick="setSong(1)">
+                  🎵 Gulaabo
+              </div>
+
+            </div>
+
+        </div>
+
+       <div class="setting-row">
+          <span>🎵 Music Control</span>
+
+          <button onclick="playMusic()">▶ Play</button>
+          <button onclick="pauseMusic()">⏸ Pause</button>
+       </div>
+
+        <div class="music-section">
+
+          <h3>🎵 Background Music</h3>
+
+            <div class="music-grid">
+
+              <div class="music-card" onclick="setMusic('beedi')">
+                 beedi
+                </div>
+
+              <div class="music-card" onclick="setMusic('gulaabo')">
+                  gulaabo
+                </div>
+
+              <div class="music-card" onclick="setMusic('bg3')">
+                  🌙 Night Vibes
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="setting-row">
+            <span>🎵 Music</span>
+            <button id="music-btn">ON</button>
+        </div>
+
+        <div class="setting-row">
+            <span>🔊 Sound Effects</span>
+            <button id="sound-btn">ON</button>
+        </div>
+
+        <div class="setting-row">
+            <span>🌸 Background Theme</span>
+            <select id="theme-select">
+                <option value="pink">Pink Dream</option>
+                <option value="sky">Sky Blue</option>
+                <option value="night">Night Mode</option>
+            </select>
+        </div>
+
+        <button id="reset-btn">
+            🗑 Reset All Progress
+        </button>
+
+        <a href="index.html" class="menu-btn">
+            ⬅ Back Home
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+const audio = document.getElementById("bg-music");
+
+const musicList = [
+    "assets/music/beedi.mp3",
+    "assets/music/gulaabo.mp3",
+    "assets/music/bg3.mp3"
+];
+
+let currentSong = 0;
+
+// ----------------------
+// LOAD SAVED SONG
+// ----------------------
+const savedSong = localStorage.getItem("songIndex");
+if(savedSong !== null){
+    currentSong = parseInt(savedSong);
+    audio.src = musicList[currentSong];
+}
+
+// ----------------------
+// SET SONG
+// ----------------------
+window.setSong = function(index){
+
+    currentSong = index;
+    localStorage.setItem("songIndex", index);
+
+    audio.src = musicList[currentSong];
+    audio.load();
+
+    audio.play().catch(() => {
+        alert("Tap screen once then try again 🎵");
+    });
+}
+
+// ----------------------
+// PLAY / PAUSE
+// ----------------------
+window.playMusic = function(){
+    audio.play();
+}
+
+window.pauseMusic = function(){
+    audio.pause();
+}
+
+// ----------------------
+// AUTO PLAY (SAFE)
+// ----------------------
+audio.volume = 0.5;
+
+audio.play().catch(() => {
+    console.log("Autoplay blocked");
+});
+
+});
+</script>
+
+<div class="heart heart1">💖</div>
+<div class="heart heart2">💕</div>
+<div class="heart heart3">💗</div>
+
+<script>
+const audio = document.getElementById("bg-music");
+
+const musicList = [
+    "assets/music/beedi.mp3",
+    "assets/music/gulaabo.mp3"
+];
+
+let currentSong = 0;
+
+// PLAY SONG FUNCTION (THIS FIXES YOUR ERROR)
+function setSong(index){
+
+    currentSong = index;
+
+    if(!audio){
+        alert("Audio tag missing!");
+        return;
+    }
+
+    audio.src = musicList[currentSong];
+    audio.load();
+
+    audio.play().catch(err=>{
+        console.log("Play blocked:", err);
+        alert("Tap once on screen then try again 🎵");
+    });
+}
+
+// optional controls
+function playMusic(){
+    audio.play();
+}
+
+function pauseMusic(){
+    audio.pause();
+}
+</script>
+
+<script src="script.js"></script>
+
+<script src="music.js"></script>
+
+<audio id="bg-music"></audio>
+
+</body>
+</html>

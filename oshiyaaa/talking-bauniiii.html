@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Talking Bauniiii PRO 🐰</title>
+<link rel="stylesheet" href="talking-bauniiii.css">
+</head>
+
+<body>
+
+<h1>🐰 Talking Bauniiii PRO</h1>
+
+<div id="room"></div>
+
+<div id="character">
+
+    <img id="catBody" src="assets/images/cat.png">
+
+    <img id="face" src="" class="face">
+
+</div>>
+
+<!-- DRAG ITEMS -->
+<div id="inventory">
+
+    <img src="assets/images/egg.png" class="item" draggable="true" data-type="egg">
+    <img src="assets/images/bomb.png" class="item" draggable="true" data-type="bomb">
+    <img src="assets/images/tomato.png" class="item" draggable="true" data-type="tomato">
+    <img src="assets/images/flower.png" class="item" draggable="true" data-type="flower">
+
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+
+<button onclick="speak()">🗣 Speak</button>
+<button onclick="startRecord()">🎤 Record</button>
+<button onclick="stopRecord()">⏹ Stop</button>
+<button onclick="downloadAudio()">⬇ Download</button>
+
+<button onclick="changeVoice()">🎚 Voice</button>
+<button onclick="changeRoom()">🏠 Room</button>
+<button onclick="toggleHat()">🧢 Hat</button>
+
+</div>
+
+<div class="voice-box">
+
+    <h2>🎤 Voice Changer</h2>
+
+    <button onclick="startVC()">Start Recording</button>
+    <button onclick="stopVC()">Stop</button>
+    <button onclick="downloadVC()">Download</button>
+
+    <br><br>
+
+    <label>Pitch</label>
+    <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+
+    <label>Speed</label>
+    <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1">
+
+    <br><br>
+
+    <audio id="vcPlayer" controls></audio>
+
+</div>
+
+<div class="voice-live">
+
+<h2>🎙 Real-Time Voice Changer</h2>
+
+<button onclick="startLiveVoice()">Start Mic</button>
+<button onclick="stopLiveVoice()">Stop</button>
+
+<br><br>
+
+<label>Pitch</label>
+<input type="range" min="0.5" max="2" step="0.1" value="1" id="livePitch">
+
+<label>Echo</label>
+<input type="range" min="0" max="1" step="0.1" value="0" id="echo">
+
+</div>
+
+<audio id="audioPlayer" controls></audio>
+
+<script src="talking-bauniiii.js"></script>
+
+<script src="script.js"></script>
+
+<script src="music.js"></script>
+
+<audio id="bg-music"></audio>
+</body>
+</html>

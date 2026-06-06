@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="
+width=device-width,
+height=device-height,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no
+">
+
+<title>OSHIYAAAA Shooter</title>
+
+<link
+rel="stylesheet"
+href="shooter.css">
+
+</head>
+
+<body>
+
+<div id="hud">
+
+    <div id="score">
+        Score: 0
+    </div>
+
+    <div id="level">
+        Level: 1
+    </div>
+
+    <div id="coins">
+        🪙 0
+    </div>
+
+    <div id="lives">
+        ❤️❤️❤️
+    </div>
+
+</div>
+
+<div id="difficulty-menu">
+
+    <h2>
+        Select Difficulty
+    </h2>
+
+    <select id="difficulty">
+
+        <option value="easy">
+            Easy
+        </option>
+
+        <option value="medium">
+            Moderate
+        </option>
+
+        <option value="hard">
+            Hard
+        </option>
+
+    </select>
+
+    <button id="start-btn">
+        START GAME
+    </button>
+
+</div>
+
+<div id="game">
+
+    <div id="player">
+
+        <img
+        src="assets/images/ship.png">
+
+    </div>
+
+</div>
+
+<div id="boss-container">
+
+    <div id="boss-text">
+        BOSS HP
+    </div>
+
+    <div id="boss-bar-bg">
+
+        <div id="boss-name">
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="mobile-controls">
+
+    <button id="left-btn">
+        ◀
+    </button>
+
+    <button id="fire-btn">
+        🔥
+    </button>
+
+    <button id="right-btn">
+        ▶
+    </button>
+
+</div>
+
+<script src="shooter.js"></script>
+
+<div class="heart heart1">💖</div>
+<div class="heart heart2">💕</div>
+<div class="heart heart3">💗</div>
+
+<script src="script.js"></script>
+
+<script src="music.js"></script>
+
+<audio id="bg-music"></audio>
+</body>
+</html>

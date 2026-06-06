@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile - OSHIYAAAA</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="profile-page">
+
+<div class="profile-container">
+
+    <h1 class="logo">👤 My Profile</h1>
+
+    <div class="profile-card">
+
+        <img
+            id="profile-avatar"
+            src="assets/avatars/avatar1.jpg"
+            alt="Avatar"
+        >
+
+        <h2 id="profile-name">
+            Player
+        </h2>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h3>🪙 Coins</h3>
+                <p id="coins">0</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>🏆 Best Score</h3>
+                <p id="best-score">0</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>🎮 Games Played</h3>
+                <p id="games-played">0</p>
+            </div>
+
+        </div>
+
+        <button id="change-name-btn">
+            Change Name
+        </button>
+
+        <a href="index.html" class="menu-btn">
+            ⬅ Back Home
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+const avatar =
+localStorage.getItem("selectedAvatar");
+
+const character =
+localStorage.getItem("selectedCharacter");
+
+const coins =
+localStorage.getItem("coins") || 0;
+
+const bestScore =
+localStorage.getItem("bestScore") || 0;
+
+const gamesPlayed =
+localStorage.getItem("gamesPlayed") || 0;
+
+if(avatar){
+
+    document
+    .getElementById("profile-avatar")
+    .src =
+    "assets/avatars/" + avatar;
+}
+
+document
+.getElementById("profile-name")
+.textContent =
+localStorage.getItem("username")
+|| character
+|| "Player";
+
+document
+.getElementById("coins")
+.textContent = coins;
+
+document
+.getElementById("best-score")
+.textContent = bestScore;
+
+document
+.getElementById("games-played")
+.textContent = gamesPlayed;
+
+document
+.getElementById("change-name-btn")
+.addEventListener("click", () => {
+
+    const newName =
+    prompt("Enter your name:");
+
+    if(newName){
+
+        localStorage.setItem(
+            "username",
+            newName
+        );
+
+        document
+        .getElementById("profile-name")
+        .textContent =
+        newName;
+    }
+
+});
+
+</script>
+
+<div class="heart heart1">💖</div>
+<div class="heart heart2">💕</div>
+<div class="heart heart3">💗</div>
+
+<script src="script.js"></script>
+
+<script src="music.js"></script>
+
+<audio id="bg-music"></audio>
+</body>
+</html>

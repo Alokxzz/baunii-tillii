@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter Code</title>
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:Arial;
+            background:linear-gradient(135deg,#f8d7da,#f5e6d3);
+        }
+
+        .box{
+            text-align:center;
+            padding:30px;
+            background:rgba(255,255,255,0.3);
+            border-radius:20px;
+            backdrop-filter:blur(10px);
+        }
+
+        input{
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            outline:none;
+            width:200px;
+            text-align:center;
+        }
+
+        button{
+            margin-top:10px;
+            padding:10px 20px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            background:white;
+        }
+
+        p{
+            color:red;
+            font-size:0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🔐 Enter Access Code</h2>
+
+    <input type="password" id="code" placeholder="Enter code">
+
+    <br>
+
+    <button onclick="checkCode()">Enter</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+const SECRET_CODE = "0308"; // 🔥 your custom code
+
+function checkCode(){
+    const input = document.getElementById("code").value;
+
+    if(input === SECRET_CODE){
+        localStorage.setItem("access", "true");
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("msg").innerText = "Wrong code!";
+    }
+}
+</script>
+
+</body>
+</html>

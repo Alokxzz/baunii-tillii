@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Leaderboard</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="leaderboard-page">
+
+<div class="leaderboard-container">
+
+    <h1 class="logo">
+        🏆 Leaderboard
+    </h1>
+
+    <div class="leaderboard-card">
+
+        <table id="leaderboard-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Rank</th>
+
+                    <th>Player</th>
+
+                    <th>Score</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <button
+        id="clear-board"
+        class="menu-btn">
+
+        🗑 Clear Leaderboard
+
+    </button>
+
+    <a
+        href="index.html"
+        class="menu-btn">
+
+        ⬅ Back Home
+
+    </a>
+
+</div>
+
+<script>
+
+let leaderboard =
+JSON.parse(
+    localStorage.getItem("leaderboard")
+) || [];
+
+const tbody =
+document.querySelector(
+"#leaderboard-table tbody"
+);
+
+if(leaderboard.length === 0){
+
+    tbody.innerHTML = `
+    <tr>
+        <td colspan="3">
+            No Scores Yet
+        </td>
+    </tr>
+    `;
+}
+
+leaderboard.forEach(
+(player,index) => {
+
+    tbody.innerHTML += `
+
+    <tr>
+
+        <td>
+            ${index + 1}
+        </td>
+
+        <td>
+            ${player.name}
+        </td>
+
+        <td>
+            ${player.score}
+        </td>
+
+    </tr>
+
+    `;
+
+});
+
+document
+.getElementById("clear-board")
+.addEventListener("click", () => {
+
+    if(
+        confirm(
+        "Delete all scores?"
+        )
+    ){
+
+        localStorage.removeItem(
+            "leaderboard"
+        );
+
+        location.reload();
+    }
+
+});
+
+</script>
+
+<div class="heart heart1">💖</div>
+<div class="heart heart2">💕</div>
+<div class="heart heart3">💗</div>
+
+<script src="music.js"></script>
+
+<script src="script.js"></script>
+
+<audio id="bg-music"></audio>
+</body>
+</html>
